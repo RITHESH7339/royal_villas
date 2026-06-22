@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
 @import "tailwindcss";
+@config "../tailwind.config.js";
 
 @layer base {
   html {
@@ -9,8 +10,8 @@
   }
   
   body {
-    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300;
-    background-image: radial-gradient(circle at top left, rgba(6, 182, 212, 0.16), transparent 22%), radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.10), transparent 20%);
+    @apply bg-slate-50 text-slate-900 dark:text-[#F8FAFC] transition-colors duration-300;
+    background-image: radial-gradient(circle at top left, rgba(34, 197, 94, 0.15), transparent 24%), radial-gradient(circle at bottom right, rgba(6, 182, 212, 0.12), transparent 22%);
     background-repeat: no-repeat;
     background-attachment: fixed;
   }
@@ -29,6 +30,10 @@
     @apply bg-slate-200 dark:bg-slate-800 rounded-full hover:bg-slate-300 dark:hover:bg-slate-700;
   }
 }
+
+.dark body { background-color: #0f172a; }
+.dark .dark\:bg-slate-950 { background-color: #0f172a; }
+.dark .dark\:bg-slate-900 { background-color: #1e293b; }
 
 /* Custom styling utilities for mobile screens (iOS safe notches) */
 @supports (padding-bottom: env(safe-area-inset-bottom)) {

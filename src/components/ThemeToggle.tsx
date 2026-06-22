@@ -3,13 +3,13 @@ import { Sun, Moon } from 'lucide-react';
 
 export const ThemeToggle: React.FC = () => {
   const [isDark, setIsDark] = useState(() => {
-    // Check local storage or system preferences
+    // Keep an explicit preference; otherwise start with RoomScore's dark palette.
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('theme');
       if (stored) return stored === 'dark';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      return true;
     }
-    return false;
+    return true;
   });
 
   useEffect(() => {

@@ -45,14 +45,14 @@ export const Layout: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 pb-20 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-[#0F172A] dark:text-[#F8FAFC] transition-colors duration-300 pb-20 md:pb-0">
       {/* Header Bar */}
-      <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
+      <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-4 md:py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 w-full md:w-auto">
             <Link to="/" className="group flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-xl shadow-brand-500/20 transition-transform duration-300 group-hover:-translate-y-0.5">
+              <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-500 to-secondary-500 flex items-center justify-center text-white shadow-xl shadow-brand-500/20 transition-transform duration-300 group-hover:-translate-y-0.5">
                 <Home className="w-5 h-5" />
               </div>
               <div>

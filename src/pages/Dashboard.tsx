@@ -16,6 +16,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { formatTimeAgo } from '../utils/date';
+import { BudgetPanel } from '../components/BudgetPanel';
 
 export const Dashboard: React.FC = () => {
   const { profile } = useAuth();
@@ -41,7 +42,7 @@ export const Dashboard: React.FC = () => {
     <div className="space-y-6 pb-6">
       
       {/* Welcome Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-brand-600 to-brand-500 dark:from-brand-900/60 dark:to-brand-900/60 p-6 sm:p-8 rounded-2xl text-white shadow-lg border border-brand-500/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-brand-600 to-secondary-600 dark:from-brand-700 dark:to-secondary-700 p-6 sm:p-8 rounded-2xl text-white shadow-lg border border-brand-500/20">
         <div>
           <span className="text-brand-200 text-xs font-bold tracking-widest uppercase flex items-center gap-1.5 mb-1">
             <Sparkles className="w-3.5 h-3.5" /> Roommate Portal
@@ -64,24 +65,24 @@ export const Dashboard: React.FC = () => {
 
       {/* Monthly Champion Banner */}
       {monthlyWinner ? (
-        <div className="relative overflow-hidden bg-gradient-to-r from-brand-50 to-brand-100 border border-brand-200 dark:from-brand-950/20 dark:to-brand-900/20 dark:border-brand-800/40 p-5 rounded-2xl flex items-center gap-4 animate-fade-in shadow-sm">
+        <div className="relative overflow-hidden bg-gradient-to-r from-accent-50 to-accent-100 border border-accent-500/30 dark:from-accent-950/40 dark:to-slate-800 dark:border-accent-500/30 p-5 rounded-2xl flex items-center gap-4 animate-fade-in shadow-sm">
           <div className="absolute right-[-10px] bottom-[-20px] opacity-10 dark:opacity-5">
-            <Trophy className="w-32 h-32 text-brand-500 rotate-12" />
+            <Trophy className="w-32 h-32 text-accent-500 rotate-12" />
           </div>
           
-          <div className="p-3 bg-brand-500 text-white rounded-xl shadow-md shrink-0 animate-pulse">
+          <div className="p-3 bg-accent-500 text-white rounded-xl shadow-md shrink-0 animate-pulse">
             <Trophy className="w-6 h-6 stroke-[2.5px]" />
           </div>
           
           <div className="flex-1">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+            <span className="text-xs font-bold uppercase tracking-wider text-accent-700 dark:text-accent-500">
               🏆 Monthly Champion (So Far)
             </span>
             <h3 className="text-lg font-extrabold text-slate-800 dark:text-brand-200 mt-0.5">
               {monthlyWinner.name}
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-              Leading the room with <span className="font-bold text-brand-600 dark:text-brand-300">{monthlyWinner.score} Points</span> this month!
+              Leading the room with <span className="font-bold text-accent-600 dark:text-accent-500">{monthlyWinner.score} Points</span> this month!
             </p>
           </div>
         </div>
@@ -137,7 +138,7 @@ export const Dashboard: React.FC = () => {
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Current Rank
             </span>
-            <div className="p-2 rounded-lg bg-indigo-50 text-indigo-500 dark:bg-indigo-950/40 dark:text-indigo-400">
+            <div className="p-2 rounded-lg bg-secondary-50 text-secondary-500 dark:bg-secondary-950/40 dark:text-secondary-400">
               <TrendingUp className="w-4 h-4" />
             </div>
           </div>
@@ -168,6 +169,8 @@ export const Dashboard: React.FC = () => {
         </div>
 
       </div>
+
+      <BudgetPanel />
 
       {/* Streak Banner */}
       <div className={`p-5 rounded-2xl border flex items-center justify-between gap-4 shadow-sm transition-all duration-300 ${
@@ -228,11 +231,11 @@ export const Dashboard: React.FC = () => {
                 // Color formatting for top ranks
                 const badgeColor = 
                   index === 0 
-                ? 'bg-brand-100 text-brand-800 dark:bg-brand-950/40 dark:text-brand-300' 
+                    ? 'bg-[#F59E0B]/15 text-[#B45309] dark:text-[#F59E0B] border-[#F59E0B]/30'
                     : index === 1 
-                    ? 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800/50 dark:text-slate-300 dark:border-slate-700/40'
+                    ? 'bg-[#CBD5E1]/20 text-slate-700 dark:text-[#CBD5E1] border-[#CBD5E1]/40'
                     : index === 2 
-                    ? 'bg-brand-50 text-brand-700 border-brand-100 dark:bg-brand-950/20 dark:text-brand-300 dark:border-brand-900/30'
+                    ? 'bg-[#B45309]/15 text-[#B45309] dark:text-amber-600 border-[#B45309]/30'
                     : 'bg-slate-50 text-slate-500 border-slate-100 dark:bg-slate-900/40 dark:text-slate-500 dark:border-slate-800/50';
 
                 return (

@@ -17,10 +17,10 @@ import { Info, PieChartIcon, BarChart2, TrendingUp } from 'lucide-react';
 
 // Premium color palette for chart segments
 const COLORS = [
-  '#8b5cf6', // brand violet
-  '#3b82f6', // blue
-  '#10b981', // emerald
-  '#f59e0b', // amber
+  '#22c55e', // primary green
+  '#06b6d4', // secondary cyan
+  '#f59e0b', // accent amber
+  '#16a34a', // deep green
   '#ec4899', // pink
   '#ef4444', // rose
   '#06b6d4', // cyan
@@ -126,7 +126,7 @@ export const Statistics: React.FC = () => {
                     }}
                     cursor={{ fill: 'rgba(148, 163, 184, 0.1)' }}
                   />
-                  <Bar dataKey="points" fill="#10b981" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="points" fill="#22C55E" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -139,7 +139,7 @@ export const Statistics: React.FC = () => {
           {/* Card 3: Line Chart (Monthly Cumulative Trend) - Span full width on desktop */}
           <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 md:p-6 shadow-sm lg:col-span-2 flex flex-col justify-between">
             <div className="flex items-center gap-2 mb-4 border-b border-slate-100 dark:border-slate-850 pb-3">
-              <TrendingUp className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+              <TrendingUp className="w-5 h-5 text-secondary-600 dark:text-secondary-400" />
               <h3 className="font-extrabold text-slate-900 dark:text-white text-base">
                 Monthly Cumulative Score Trend
               </h3>
@@ -161,7 +161,7 @@ export const Statistics: React.FC = () => {
                   <Line 
                     type="monotone" 
                     dataKey="points" 
-                    stroke="#6366f1" 
+                    stroke="#06B6D4"
                     strokeWidth={3} 
                     dot={false}
                     activeDot={{ r: 6 }} 

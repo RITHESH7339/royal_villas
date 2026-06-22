@@ -12,7 +12,7 @@ export const BottomNav: React.FC = () => {
   ];
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-slate-950/95 border-t border-slate-200 dark:border-slate-800 backdrop-blur-md z-40 px-4 py-3 flex items-center justify-between gap-2 pb-safe">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-[#0F172A]/95 border-t border-slate-200 dark:border-slate-800 backdrop-blur-md z-40 px-4 py-3 flex items-center justify-between gap-2 pb-safe">
       {navItems.map(({ to, label, icon: Icon }) => (
         <NavLink
           key={to}

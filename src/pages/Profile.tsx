@@ -51,7 +51,7 @@ export const Profile: React.FC = () => {
       <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm flex flex-col items-center sm:flex-row sm:items-start gap-6">
         
         {/* Initial Bubble */}
-        <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-brand-600 to-brand-500 flex items-center justify-center text-white text-3xl font-black shadow-lg shadow-brand-500/10">
+        <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-brand-500 to-secondary-500 flex items-center justify-center text-white text-3xl font-black shadow-lg shadow-brand-500/10">
           {profile?.name ? profile.name.charAt(0).toUpperCase() : '?'}
         </div>
 
@@ -117,7 +117,7 @@ export const Profile: React.FC = () => {
           </div>
 
           <div className="text-center p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900/60">
-            <div className="p-2 rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-400 w-fit mx-auto mb-2">
+            <div className="p-2 rounded-lg bg-secondary-50 text-secondary-600 dark:bg-secondary-950/40 dark:text-secondary-400 w-fit mx-auto mb-2">
               <TrendingUp className="w-4 h-4" />
             </div>
             <span className="block text-2xl font-black text-slate-900 dark:text-white leading-none">

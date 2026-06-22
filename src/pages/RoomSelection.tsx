@@ -39,7 +39,7 @@ export const RoomSelection: React.FC = () => {
   return (
     <div className="min-h-[85vh] flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-xl text-center mb-8">
-        <div className="mx-auto w-14 h-14 rounded-3xl bg-gradient-to-tr from-brand-600 to-brand-500 flex items-center justify-center text-white text-3xl shadow-xl shadow-brand-500/25 mb-4">
+        <div className="mx-auto w-14 h-14 rounded-3xl bg-gradient-to-tr from-brand-500 to-secondary-500 flex items-center justify-center text-white text-3xl shadow-xl shadow-brand-500/25 mb-4">
           <Sparkles className="w-7 h-7" />
         </div>
         <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
@@ -89,9 +89,9 @@ export const RoomSelection: React.FC = () => {
           </form>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-8 border border-slate-200 dark:border-slate-800 rounded-[28px] shadow-2xl shadow-indigo-500/10 flex flex-col justify-between">
+        <div className="bg-white dark:bg-slate-900 p-8 border border-slate-200 dark:border-slate-800 rounded-[28px] shadow-2xl shadow-secondary-500/10 flex flex-col justify-between">
           <div>
-            <div className="w-12 h-12 rounded-3xl bg-indigo-50 dark:bg-indigo-950/40 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-4 border border-indigo-100 dark:border-indigo-900/40">
+            <div className="w-12 h-12 rounded-3xl bg-secondary-50 dark:bg-secondary-950/40 flex items-center justify-center text-secondary-600 dark:text-secondary-400 mb-4 border border-secondary-100 dark:border-secondary-900/40">
               <Compass className="w-6 h-6" />
             </div>
             <h3 className="text-2xl font-black text-slate-900 dark:text-white">Join an existing room</h3>
@@ -121,7 +121,7 @@ export const RoomSelection: React.FC = () => {
             <button
               type="submit"
               disabled={creating || joining || loadingRoom || !joinCode.trim()}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-3xl bg-indigo-600 text-white py-3 px-5 text-sm font-semibold shadow-lg shadow-indigo-500/20 hover:bg-indigo-700 transition-all disabled:opacity-50"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-3xl bg-secondary-600 text-white py-3 px-5 text-sm font-semibold shadow-lg shadow-secondary-500/20 hover:bg-secondary-700 transition-all disabled:opacity-50"
             >
               {joining ? 'Joining room...' : 'Join room'}
             </button>

@@ -52,3 +52,24 @@ export interface StreakInfo {
   currentStreak: number;
   lastCompletedDate: string | null;
 }
+
+export interface MonthlyBudget {
+  id: string;
+  room_id: string;
+  month_start: string;
+  amount: number;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Expense {
+  id: string;
+  room_id: string;
+  description: string;
+  amount: number;
+  expense_date: string;
+  added_by: string | null;
+  created_at: string;
+  profile?: Pick<Profile, 'id' | 'name'> | null;
+}

@@ -57,7 +57,34 @@ create table public.task_logs (
 );
 
 -- -------------------------------------------------------------
--- 6. Helper Functions for RLS (Avoid Recursion)
+-- 6. Monthly Budgets and Expenses
+-- -------------------------------------------------------------
+create table public.monthly_budgets (
+  id uuid primary key default gen_random_uuid(),
+  room_id uuid not null references public.rooms(id) on delete cascade,
+  month_start date not null,
+  amount numeric(12, 2) not null check (amount > 0),
+  created_by uuid references public.profiles(id) on delete set null,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now(),
+  unique(room_id, month_start),
+  check (month_start = date_trunc('month', month_start)::date)
+);
+
+create table public.expenses (
+  id uuid primary key default gen_random_uuid(),
+  room_id uuid not null references public.rooms(id) on delete cascade,
+  description text not null check (char_length(trim(description)) between 1 and 100),
+  amount numeric(12, 2) not null check (amount > 0),
+  expense_date date not null default current_date,
+  added_by uuid references public.profiles(id) on delete set null,
+  created_at timestamptz default now()
+);
+
+create index expenses_room_date_idx on public.expenses(room_id, expense_date desc);
+
+-- -------------------------------------------------------------
+-- 7. Helper Functions for RLS (Avoid Recursion)
 -- -------------------------------------------------------------
 
 -- Checks if a user is a member of a given room
@@ -72,7 +99,7 @@ end;
 $$ language plpgsql security definer;
 
 -- -------------------------------------------------------------
--- 7. Profile Creation Trigger
+-- 8. Profile Creation Trigger
 -- -------------------------------------------------------------
 
 -- Trigger function that creates a profile entry automatically when a user signs up
@@ -94,7 +121,7 @@ create or replace trigger on_auth_user_created
   for each row execute procedure public.handle_new_user();
 
 -- -------------------------------------------------------------
--- 8. Row Level Security (RLS) Policies
+-- 9. Row Level Security (RLS) Policies
 -- -------------------------------------------------------------
 
 -- Enable RLS on all public tables
@@ -103,6 +130,8 @@ alter table public.rooms enable row level security;
 alter table public.room_members enable row level security;
 alter table public.tasks enable row level security;
 alter table public.task_logs enable row level security;
+alter table public.monthly_budgets enable row level security;
+alter table public.expenses enable row level security;
 
 -- PROFILES Policies
 create policy "Profiles are viewable by authenticated users"
@@ -173,8 +202,38 @@ create policy "Room members can delete task logs"
   on public.task_logs for delete
   using (public.is_room_member(room_id, auth.uid()));
 
+-- MONTHLY_BUDGETS Policies
+create policy "Room members can view budgets"
+  on public.monthly_budgets for select
+  using (public.is_room_member(room_id, auth.uid()));
+
+create policy "Room members can create budgets"
+  on public.monthly_budgets for insert
+  with check (public.is_room_member(room_id, auth.uid()));
+
+create policy "Room members can update budgets"
+  on public.monthly_budgets for update
+  using (public.is_room_member(room_id, auth.uid()))
+  with check (public.is_room_member(room_id, auth.uid()));
+
+-- EXPENSES Policies
+create policy "Room members can view expenses"
+  on public.expenses for select
+  using (public.is_room_member(room_id, auth.uid()));
+
+create policy "Room members can add expenses"
+  on public.expenses for insert
+  with check (
+    public.is_room_member(room_id, auth.uid())
+    and added_by = auth.uid()
+  );
+
+create policy "Room members can delete expenses"
+  on public.expenses for delete
+  using (public.is_room_member(room_id, auth.uid()));
+
 -- -------------------------------------------------------------
--- 9. Sample Seed Data Instructions
+-- 10. Sample Seed Data Instructions
 -- -------------------------------------------------------------
 -- Initial chores list can be generated automatically client-side upon room creation,
 -- including default chores (Wash Dishes, Bring Water, Cooking, Cleaning Room, etc.)
